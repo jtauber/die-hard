@@ -72,3 +72,11 @@ Each file under [data](data/) contains a JSON array inside a single JavaScript c
 Run `python3 verify.py` to validate all records and recalculate the counts and disagreement rates. To check a download against the records, run `python3 verify.py /path/to/die-hard-replies.csv` or `python3 verify.py /path/to/die-hard-claude-by-family.csv`.
 
 The header illustration was generated for this experiment with ChatGPT.
+
+## Claude 5.6 collection
+
+The optional collector runs 20 fresh rounds at each of five effort levels for Claude Opus 5.6 and Sonnet 5.6. It uses Python 3.10+ and the standard library on macOS or Linux. It reads `ANTHROPIC_API_KEY` from the environment, falling back on macOS to the matching entry in the Model Register keychain service.
+
+From the repository directory, `python3 collect_claude56.py` shows local progress without sending requests. To start or resume **paid API calls**, use `python3 -Bu collect_claude56.py --collect` or run `./Add-Claude-5.6.command` on macOS. The collector limits this extension to $16 per local ledger, including reservations for interrupted calls. Keep the same checkout and ledger when resuming.
+
+The collector saves the results in `.poll-private/claude56.sqlite`, which Git ignores. The ledger contains request identifiers and should stay private. Running the collector does not publish anything.
