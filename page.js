@@ -95,13 +95,16 @@ function render(){
 function reset(){
   $('search').value=''; $('provider').value=''; $('order').value='range';render();
 }
-let current=null,level='',filter='';
+let current=null,level='',filter='',pool=null;
+function readGroup(group,verdict=''){
+  current=null;level='';filter=verdict;pool=group;
+  reader();
+}
 function reader(noFocus=false){
-  const m=current, rows=m?(level?m.groups.find(g=>g.e===level).rows:m.rows):all;
+  const m=current, rows=m?(level?m.groups.find(g=>g.e===level).rows:m.rows):pool?.rows||all;
   const t=tally(rows), shown=subset(rows,filter);
-  const title=m?m.name:'All models';
-  $('subtitle').textContent=m?m.id:'All settings · '+models.length+' models';
-  $('reader-title').textContent=title;
+  $('subtitle').textContent=m?m.id:pool?.description||'All settings · '+models.length+' models';
+  $('reader-title').textContent=m?m.name:pool?.title||'All models';
   $('tabs').innerHTML=m?['',...m.groups.map(g=>g.e)].map(e=>'<button data-tab="'+e+'" aria-pressed="'+(e===level)+'">'+(e?pretty(e):'All settings')+'</button>').join(''):'';
   $('options').innerHTML=['',...labels].map((v,i)=>{
     const n=i?t.votes[i-1]:rows.length;
@@ -123,8 +126,8 @@ document.addEventListener('click',ev=>{
   const b=ev.target.closest('button');
   if(!b)return;
   const d=b.dataset;
-  if('verdict' in d){current=null;level='';filter=labels[+d.verdict];reader();}
-  if('model' in d){current=models[+d.model];level=d.level||'';filter='';reader();}
+  if('verdict' in d)readGroup(null,labels[+d.verdict]);
+  if('model' in d){pool=null;current=models[+d.model];level=d.level||'';filter='';reader();}
   if('tab' in d){level=d.tab;filter='';reader(true);$('tabs').querySelector('[aria-pressed=true]').focus({preventScroll:true});}
   if('filter' in d){filter=labels[+d.filter-1]||'';reader(true);$('options').querySelector('[aria-pressed=true]').focus({preventScroll:true});}
   if('reset' in d)reset();
@@ -138,14 +141,14 @@ $('search').addEventListener('input',render);
 $('provider').addEventListener('change',render);
 $('order').addEventListener('change',render);
 $('reset').onclick=reset;
-$('download').onclick=()=>{
-  const keys=['provider','id','model','effort','round','verdict','reply'];
+function saveCSV(filename,keys,rows){
   const quote=s=>'"'+String(s).replaceAll('"','""')+'"';
-  const csv=[keys.join(','),...all.map(row=>keys.map(k=>quote(row[k])).join(','))].join('\r\n')+'\r\n';
+  const csv=[keys.join(','),...rows.map(row=>keys.map(k=>quote(row[k])).join(','))].join('\r\n')+'\r\n';
   const a=document.createElement('a');
   a.href=URL.createObjectURL(new Blob(['\uFEFF',csv],{type:'text/csv;charset=utf-8'}));
-  a.download='die-hard-replies.csv';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),3000);
-};
+  a.download=filename;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),3000);
+}
+$('download').onclick=()=>saveCSV('die-hard-replies.csv',['provider','id','model','effort','round','verdict','reply'],all);
 if(models.length!==46||all.length!==3860){
   $('totals').textContent='Some replies could not load. Please reload this page.';
   $('download').disabled=true;

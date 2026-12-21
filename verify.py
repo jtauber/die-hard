@@ -24,6 +24,42 @@ def load():
             yield model
 
 
+def check_summary(summary, records, groups):
+    """Reconstruct each displayed group from the individual rounds."""
+    assert summary and summary[0]["is_total"] == "true"
+    assert all(row["is_total"] == "false" for row in summary[1:])
+    tables = {}
+    for _, key, _, level, _, vote, _ in records:
+        tables.setdefault((key, level), Counter())[vote] += 1
+    parts = Counter()
+    for row in summary:
+        ids = row["model_ids"].split()
+        selected = {k for k in groups if k[0] in ids and row["effort"] in ("all", k[1])}
+        assert len(selected) == int(row["settings"])
+        assert len(ids) == len(set(ids)) == int(row["models"])
+        if row["is_total"] == "true":
+            expected = Counter(selected)
+        else:
+            parts.update(selected)
+        models = {key: Counter() for key in ids}
+        for k in selected:
+            models[k[0]].update(tables[k])
+        assert set(ids) == {key for key, _ in selected}
+        total = sum(models.values(), Counter())
+        n = sum(total.values())
+        assert n == int(row["replies"])
+        for label in ("Yes", "It depends", "No"):
+            field = label.lower().replace(" ", "_")
+            assert total[label] == int(row[field])
+            equal = mean(c[label]/sum(c.values()) for c in models.values())
+            assert abs(float(row[field + "_pct"]) - 100*total[label]/n) < .000051
+            assert abs(float(row[field + "_equal_model_pct"]) - 100*equal) < .000051
+        assert sum(groups[k] > 0 for k in selected) == int(row["varied_settings"])
+        rate = mean(groups[k] for k in selected)
+        assert abs(float(row["disagreement_pct"]) - 100*rate) < .000051
+    assert parts == expected, "The groups must partition the overall row."
+
+
 def verify(models):
     names, ids = set(), set()
     total = Counter()
@@ -73,6 +109,12 @@ def verify(models):
     print("Most split settings",sorted(groups.items(), key=lambda p:-p[1])[:5])
     if len(sys.argv) > 1:
         with open(sys.argv[1], encoding="utf-8-sig", newline="") as f:
+            if f.readline().startswith("scope,group_by,"):
+                f.seek(0)
+                check_summary(list(csv.DictReader(f)), records, groups)
+                print("Group counts, both sets of verdict shares and variation match the individual replies.")
+                return
+            f.seek(0)
             saved = csv.reader(f)
             assert next(saved) == ["provider","id","model","effort","round","verdict","reply"]
             assert list(saved) == records

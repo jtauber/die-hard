@@ -22,16 +22,17 @@
 <meta name="twitter:image:alt" content="Is Die Hard a Christmas movie? 46 AI models, 3,860 replies. Santa’s sleigh crosses the moon above an exploding skyscraper.">
 <link rel="canonical" href="https://jtauber.github.io/die-hard/">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='8' fill='%23051e2b'/%3E%3Cpath d='M20 3v34M5 11l30 18M5 29l30-18M14 7l6 5 6-5M14 33l6-5 6 5M5 18l7-3-1-8M35 22l-7 3 1 8M35 18l-7-3 1-8M5 22l7 3-1 8' fill='none' stroke='%23ffe6ab' stroke-width='2.5'/%3E%3C/svg%3E">
-<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="style.css?v=2">
 <script>window.ballots=[]</script>
 <script defer src="data/openai.js"></script>
 <script defer src="data/anthropic.js"></script>
 <script defer src="data/google.js"></script>
 <script defer src="data/ollama.js"></script>
-<script defer src="page.js"></script>
+<script defer src="page.js?v=2"></script>
+<script defer src="compare.js"></script>
 </head>
 <body>
-<a href="#results" class="skip">Skip to results</a>
+<a href="#compare" class="skip">Skip to results</a>
 <header>
  <div class="art"><img src="christmas.jpg" width="1536" height="1024" fetchpriority="high" alt="A vintage-style illustration of Santa’s sleigh crossing the moon above an exploding LA skyscraper."></div>
  <div class="wrap intro">
@@ -45,7 +46,7 @@
   </svg>
   </h1>
   <p>We asked <b>46 language models</b> the same question 20 times at each reasoning setting. How often did they change their answer?</p>
-  <div class="meta"><time datetime="2026-12-21">21 December 2026</time><a href="#method">How we asked</a></div>
+  <div class="meta"><time datetime="2026-12-21">21 December 2026</time><a href="#compare">Compare groups</a><a href="#results">Models</a><a href="#method">Method</a></div>
  </div>
 </header>
 <main class="wrap">
@@ -54,6 +55,27 @@
    <div class="tally"><div><h2>The verdict</h2><p id="totals">Counting the replies…</p></div><div id="votes"></div></div>
    <div class="bar" id="bar" aria-hidden="true"></div>
    <p class="lead" id="lead"></p>
+ </section>
+ <section id="compare" aria-labelledby="compare-title" hidden>
+  <div class="sectionhead">
+   <h2 id="compare-title" tabindex="-1">Compare groups</h2>
+   <button type="button" class="linebutton" id="group-download"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 2v10m-4-4 4 4 4-4M3 13v4h14v-4"/></svg>Summary CSV</button>
+  </div>
+  <p id="compare-example"></p>
+  <div class="compare-controls">
+   <select id="population" aria-label="Select models to compare"></select>
+   <div id="dimensions" role="group" aria-label="Group results by"></div>
+   <select id="effort" aria-label="Filter comparisons by effort"></select>
+  </div>
+  <div class="compare-info">
+   <p id="compare-info" role="status"></p>
+   <label id="weight-control"><input type="checkbox" id="balance"> Weight models equally</label>
+  </div>
+  <div id="comparisons"></div>
+  <div class="compare-notes">
+   <p><b>Varied</b> counts settings that produced more than one verdict in 20 rounds. <b>Disagreement</b> is the chance that two rounds at the same setting gave different verdicts, averaged across settings.</p>
+   <a href="#results">Individual replies ↓</a>
+  </div>
  </section>
  <section id="results" aria-labelledby="heading">
  <div class="sectionhead"><h2 id="heading">How each model voted</h2>
@@ -77,7 +99,8 @@
  <div class="methodtext">
   <div><h3>One prompt, fresh conversations</h3><p>We sent the same prompt each time, with no conversation history, custom system message, tools, seed or temperature override. We shuffled the order of the models and settings within each round and sent requests in parallel. The options always appeared in the same order, which could influence the answers.</p>
   <p id="collection"></p></div>
-  <div><h3>What the counts mean</h3><p>We counted the opening verdict of each complete reply. Each reply gets one vote, so releases with more settings have more weight in the total. We kept the full wording even when a model added more than one sentence. The explanations can contain factual errors.</p>
+  <div><h3>What the counts mean</h3><p>We counted the opening verdict of each complete reply. Each reply gets one vote in the headline, so releases with more settings have more weight in the total. In the comparison, you can give each release equal weight by averaging its verdict percentages with those of the other releases. Counts always show actual replies.</p>
+  <p>Families group related releases such as Claude Opus or GPT Sol across versions. Generations use the major version number. We list Gemini Helium separately because its ID has no version number. The <a href="https://github.com/jtauber/die-hard#comparing-groups">group definitions</a> describe the choices. We kept the full wording even when a model added more than one sentence. The explanations can contain factual errors.</p>
   <p>We compare effort levels within each release. Labels such as “high” describe what we requested. Providers define them differently. “Default” means we left effort unspecified. “None” is an explicit setting. Inkling ran locally via Ollama with thinking off and on.</p></div>
  </div>
  <p class="source">See the <a href="https://github.com/jtauber/die-hard#method">full protocol and coverage</a> or <a href="https://github.com/jtauber/die-hard/blob/main/verify.py">check the counts</a>. The header illustration was generated for this poll.</p>

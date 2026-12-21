@@ -45,12 +45,30 @@ The API rejected `max` for GPT-5.5 and `none` for GPT-6.1 Sol and GPT-6.2 Sol wi
 - **Within-setting variation** is the percentage of distinct pairs of rounds that gave different verdicts. There are 190 possible pairs at each setting. A 10–10 split between two verdicts gives 100 disagreeing pairs, or 52.6%. The model-level sort averages the percentages over its settings.
 - These are descriptive comparisons. A difference between observed settings can reflect sampling variation. The two collection passes also ran at different times.
 
+### Comparing groups
+
+Start with [all providers](https://jtauber.github.io/die-hard/#compare), [Claude families](https://jtauber.github.io/die-hard/#compare/claude), [Opus releases](https://jtauber.github.io/die-hard/#compare/claude-opus) or [Opus by effort](https://jtauber.github.io/die-hard/#compare/claude-opus/effort). Select a group name to see its members. A bar opens all the replies in that row. A percentage opens the corresponding verdict. The address tracks the comparison you selected.
+
+Each view groups releases in one of these ways.
+
+- **Provider** groups the GPT, Claude and Gemini releases under OpenAI, Anthropic and Google respectively. The local Inkling run appears under Ollama, the software used to run it.
+- **Model family** groups the same named line across releases. Claude has Opus, Sonnet, Haiku and Fable. GPT has Astra, Sol, Luna, Terra, GPT-4o, GPT-4.1 and a group for the GPT-5.1 through GPT-5.5 releases, including size variants. Gemini has Flash, Flash-Lite, Pro, the three Gemini 4 releases and a separate Helium row. Inkling has one release. These are groupings for this experiment.
+- **Generation** uses the major number within each provider. For instance, GPT-5.6 Sol and GPT-6 Sol share a family and fall in different generations. Gemini Helium has no number in its release ID, so it stays separate.
+- **Model** keeps every release ID distinct, including the two dated GPT-4o snapshots.
+- **Effort** groups settings by requested label. The same 39 models answered at low, medium and high. Other levels cover different sets of models. The low and high comparison above a selected group uses only releases tested at both levels.
+
+By default the bars and percentages pool the replies. **Weight models equally** first computes each release’s verdict proportions over the selected settings, then averages those proportions across releases. For Claude, “Yes” accounts for 612 of 1,240 replies (49.4%). The average of the 14 release percentages is 51.1%. The switch appears when releases have different numbers of settings. The counts under the percentages always show the actual replies.
+
+**Varied** counts model and effort combinations with at least two different verdicts, out of all combinations in the row. **Disagreement** averages the within-setting rates defined above. Both measures always weight each setting equally. They describe repeatability at fixed effort. Two releases can give opposite answers every time and both have zero disagreement.
+
+**Summary CSV** exports the selected comparison. The first row is the overall result for the selection. The remaining rows partition its settings. Each row includes the release IDs, reply counts, both sets of verdict percentages, the number of varied settings and the disagreement percentage. Percentages use a 0–100 scale. The `weight` column records the displayed choice.
+
 ## Data and verification
 
 Open `index.html` in a browser to use the page offline. No build or API keys are needed. Select any verdict total, model, or group of marks to read the replies. **Download CSV** exports all replies regardless of the current view.
 
 Each file under [data](data/) contains a JSON array inside a single JavaScript call so the page can load directly from disk. Each release has its exact ID, display name, provider, and an object keyed by requested setting. Records contain the round, verdict and complete visible reply. The repository excludes credentials, provider request identifiers, private reasoning and raw network records.
 
-Run `python3 verify.py` to validate all records and recalculate the counts and disagreement rates. To check a browser download against the records, run `python3 verify.py /path/to/die-hard-replies.csv`.
+Run `python3 verify.py` to validate all records and recalculate the counts and disagreement rates. To check a download against the records, run `python3 verify.py /path/to/die-hard-replies.csv` or `python3 verify.py /path/to/die-hard-claude-by-family.csv`.
 
 The header illustration was generated for this experiment with ChatGPT.
