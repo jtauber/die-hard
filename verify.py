@@ -95,9 +95,15 @@ def verify(models):
         means.append(votes["Yes"]/sum(votes.values()))
         if {"low","medium","high"} <= yes.keys():
             matched.append(yes)
-    assert len(ids) == 46 and len(groups) == 193 and len(records) == 3860
-    assert len(matched) == 39
-    assert "all.length!=="+str(len(records)) in (ROOT/"page.js").read_text(encoding="utf-8")
+    assert len(ids) == 48 and len(groups) == 203 and len(records) == 4060
+    assert len(matched) == 41
+    for line in ("opus", "sonnet"):
+        for version in ("5-5", "5-6"):
+            key = f"claude-{line}-{version}"
+            assert {level for model, level in groups if model == key} == {"low", "medium", "high", "xhigh", "max"}
+    script = (ROOT/"page.js").read_text(encoding="utf-8")
+    for label, size in (("models", len(ids)), ("groups", len(groups)), ("all", len(records))):
+        assert f"{label}.length==={size}" in script
     print(len(ids), "releases,",len(groups),"model and setting combinations,",len(records),"replies")
     print("All verdicts",dict(total))
     print("Releases by consistency",dict(firm))

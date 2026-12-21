@@ -59,7 +59,7 @@ function summary(){
   const y=(m,e)=>m.groups.find(g=>g.e===e).votes[0];
   const [a,b]=examples;
   $('example').innerHTML=link(a)+' said “Yes” '+y(a,'low')+' times out of 20 at low effort and never at high effort. '+link(b)+' went from '+y(b,'low')+' to '+y(b,'high')+'.';
-  $('collection').textContent='Of 59 releases we tried, '+models.length+' answered. We collected '+count(all.length)+' complete replies across '+groups.length+' combinations of model and setting. We tested the common effort levels first, then added further settings where available. We retried interrupted requests and raised the output limit for cut-off answers. We excluded incomplete attempts and unsupported settings.';
+  $('collection').textContent='Of 61 releases we tried, '+models.length+' answered. We collected '+count(all.length)+' complete replies across '+groups.length+' combinations of model and setting. We tested the common effort levels first, then added further settings where available. After the initial poll we ran Claude Opus 5.6 and Sonnet 5.6 together at all five effort levels. We retried interrupted requests and raised the output limit for cut-off answers. We excluded incomplete attempts and unsupported settings.';
   $('matrix').style.setProperty('--cols',mainLevels.length+1);
 }
 function cell(m,g){
@@ -149,7 +149,9 @@ function saveCSV(filename,keys,rows){
   a.download=filename;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),3000);
 }
 $('download').onclick=()=>saveCSV('die-hard-replies.csv',['provider','id','model','effort','round','verdict','reply'],all);
-if(models.length!==46||all.length!==3860){
+const completePoll=models.length===48&&groups.length===203&&all.length===4060&&
+  groups.every(g=>g.n===20)&&['claude-opus-5-6','claude-sonnet-5-6'].every(id=>mod(id)?.groups.length===5);
+if(!completePoll){
   $('totals').textContent='Some replies could not load. Please reload this page.';
   $('download').disabled=true;
 }else{summary();render();}

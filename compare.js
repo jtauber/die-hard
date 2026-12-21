@@ -60,7 +60,11 @@ function setupComparison(){
   const option=(value,text)=>'<option value="'+value+'">'+safe(text)+'</option>';
   const providerName=p=>p==='Ollama'?'Local via Ollama':p;
   const fullName=g=>g.kind==='provider'?g.name+' · '+providerName(g.provider):g.name;
-  $('population').innerHTML=option('all','All models')+Object.entries(categories).map(([k,arr])=>
+  // This is a shortcut to four releases, not another family in the grand total.
+  const pair={key:'claude-5-6',kind:'comparison',name:'Opus & Sonnet 5.5 vs 5.6',provider:'Anthropic',
+    members:['opus','sonnet'].flatMap(line=>['5-5','5-6'].map(v=>mod('claude-'+line+'-'+v)))};
+  scopes.set(pair.key,pair);
+  $('population').innerHTML=option('all','All models')+option(pair.key,pair.name)+Object.entries(categories).map(([k,arr])=>
     '<optgroup label="'+titles[k]+'">'+arr.map(g=>option(g.key,fullName(g))).join('')+'</optgroup>').join('');
   const settingsFor=(members,effort='')=>members.flatMap(m=>m.groups.filter(g=>!effort||g.e===effort));
   let scope=root, by='provider', effort='', equal=false, displayed=[];
@@ -83,16 +87,22 @@ function setupComparison(){
       };
       return 'The “Yes” share was '+example('claude')+' for '+link(scopes.get('claude'),'Claude overall')+
         ', '+example('claude-opus')+' for '+link(scopes.get('claude-opus'),'Opus')+' and '+example('claude-sonnet')+
-        ' for '+link(scopes.get('claude-sonnet'),'Sonnet')+'.';
+        ' for '+link(scopes.get('claude-sonnet'),'Sonnet')+'. '+link(pair,'Compare Opus and Sonnet 5.5 vs 5.6')+'.';
     }
     const path=[];
     if(scope!==root)path.push(link(root,root.name));
-    if(scope.kind==='family'||scope.kind==='generation'){
+    if(scope.kind==='family'||scope.kind==='generation'||scope.kind==='comparison'){
       const parent=categories.provider.find(g=>g.provider===scope.provider);
       path.push(link(parent,parent.name));
     }
-    path.push('<strong>'+scope.name+'</strong>');
+    path.push('<strong>'+safe(scope.name)+'</strong>');
     const trail=path.join(' <span aria-hidden="true">›</span> ');
+    if(scope===pair){
+      const [a,b,c,d]=pair.members.map(m=>percent(effort?m.groups.find(g=>g.e===effort).yes:m.yes));
+      const shift=(from,to)=>from===to?'stayed at '+from:'went from '+from+' to '+to;
+      return trail+'. '+(effort?'At the “'+pretty(effort)+'” setting':'Across the same five effort levels')+
+        ', the “Yes” share '+shift(a,b)+' for Opus and '+shift(c,d)+' for Sonnet.';
+    }
     const common=scope.members.filter(m=>m.settings.low&&m.settings.high);
     if(!effort&&common.length){
       const pct=e=>percent(aggregate(settingsFor(common,e)).shares[0]);
@@ -227,4 +237,4 @@ function setupComparison(){
   window.addEventListener('hashchange',navigate);
   if(location.hash==='#compare'||location.hash.startsWith('#compare/'))navigate();else draw();
 }
-if(models.length===46&&all.length===3860)setupComparison();
+if(completePoll)setupComparison();
