@@ -5,7 +5,7 @@ const order=['default','off','on','none','minimal','low','medium','high','xhigh'
 const names={off:'Thinking off',on:'Thinking on',xhigh:'XHigh'};
 const pretty=e=>names[e]||e[0].toUpperCase()+e.slice(1);
 const count=n=>n.toLocaleString('en-US');
-const percent=(n,d=1)=>Number((n*100).toFixed(d))+'%';
+const percent=new Intl.NumberFormat('en-US',{style:'percent',maximumFractionDigits:1}).format;
 const mark=v=>'<i aria-hidden="true" class="'+symbols[labels.indexOf(v)]+'"></i>';
 const byName=(a,b)=>a.name.localeCompare(b.name,'en',{numeric:true});
 const safe=s=>s.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
