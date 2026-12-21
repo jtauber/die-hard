@@ -197,8 +197,13 @@ article p{font-size:1.06rem;line-height:1.53;white-space:pre-wrap;overflow-wrap:
 .comparison-row{display:grid;grid-template-columns: minmax(195px,1.8fr) minmax(90px,2.4fr) minmax(65px,.65fr) minmax(104px,.83fr) minmax(50px,.59fr) minmax(72px,.86fr) minmax(126px,1.05fr);gap:10px;align-items:center;padding:.67rem 1rem;text-align:right;border-top:1px solid #d5dad3}
 .comparison-row:not(.comparison-head):nth-child(odd){background:#f3f4ed}
 .comparison-row:not(.comparison-head):hover{background:#edf1e9}
-#comparisons .combined{background:#e8efe7;border-top:1px solid #99aea4;font-weight:650}
-.comparison-row.combined:nth-child(2){border-bottom:1px solid #99aea4;border-top:0}
+#comparisons .combined{background:#ffebba;border-top:2px solid var(--ink);padding-block:1rem;font-weight:700}
+#comparisons .combined:nth-child(2){border-top:0;border-bottom:2px solid var(--ink)}
+.combined+.comparison-row{border-top:0}
+.combined .group-name button,.combined .share b{font-size:clamp(1.13rem,1.65vw,1.3rem);font-weight:800}
+.combined .share:disabled,.combined small,.combined .mini-label{color:#33484e}
+.combined .varied,.combined .disagreement{border-color:#b9ab89;font-weight:700}
+.combined .bar{height:18px}
 .comparison-head{color:var(--paper);background:var(--ink);font:600 .8rem/1.4 var(--mono);letter-spacing:.045em;text-transform:uppercase;border:0;border-radius:4px 4px 0 0;padding-block:.84rem}
 .comparison-head span{display:flex;gap:.38rem;align-items:center;justify-content:flex-end;white-space:nowrap}
 .comparison-head span:nth-child(-n+2){justify-content:flex-start}
