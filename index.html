@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Is Die Hard a Christmas movie? · 46 AI models weigh in</title>
+<meta name="description" content="We asked 46 language models the same Christmas question, 20 times per setting. See who changed their mind and read every reply.">
+<meta name="theme-color" content="#041d2a">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Is Die Hard a Christmas movie?">
+<meta property="og:description" content="46 language models, 20 rounds per setting. How many actually said no?">
+<meta property="og:url" content="https://jtauber.github.io/die-hard/">
+<meta property="og:image" content="https://jtauber.github.io/die-hard/christmas.jpg">
+<meta property="og:image:width" content="1536">
+<meta property="og:image:height" content="1024">
+<meta property="og:image:alt" content="Santa’s sleigh flies past an exploding skyscraper above Los Angeles.">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://jtauber.github.io/die-hard/">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='8' fill='%23051e2b'/%3E%3Cpath d='M20 3v34M5 11l30 18M5 29l30-18M14 7l6 5 6-5M14 33l6-5 6 5M5 18l7-3-1-8M35 22l-7 3 1 8M35 18l-7-3 1-8M5 22l7 3-1 8' fill='none' stroke='%23ffe6ab' stroke-width='2.5'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="style.css">
+<script>window.ballots=[]</script>
+<script defer src="data/openai.js"></script>
+<script defer src="data/anthropic.js"></script>
+<script defer src="data/google.js"></script>
+<script defer src="data/ollama.js"></script>
+<script defer src="page.js"></script>
+</head>
+<body>
+<a href="#results" class="skip">Skip to results</a>
+<header>
+ <div class="art"><img src="christmas.jpg" width="1536" height="1024" fetchpriority="high" alt="A vintage-style illustration of Santa’s sleigh crossing the moon above an exploding LA skyscraper."></div>
+ <div class="wrap intro">
+  <div class="kicker"><svg viewBox="0 0 40 40" width="29" height="29" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path id="arm" d="M20 2v36M14 6l6 5 6-5M14 34l6-5 6 5"/><use href="#arm" transform="rotate(60 20 20)"/><use href="#arm" transform="rotate(120 20 20)"/></svg><a href="https://jtauber.github.io/model-register/">Model Register</a> <i></i> Holiday special</div>
+  <h1 aria-label="Is Die Hard a Christmas movie?">
+  <svg aria-hidden="true" viewBox="0 0 610 209" role="presentation">
+   <g transform="skewX(-7) translate(26 0)">
+   <text x="0" y="104" font-size="126" textLength="568" lengthAdjust="spacingAndGlyphs">IS <tspan fill="#ff472d">DIE HARD</tspan> A</text>
+   <text x="1" y="196" font-size="101" textLength="579" lengthAdjust="spacingAndGlyphs">CHRISTMAS MOVIE?</text>
+   </g>
+  </svg>
+  </h1>
+  <p>We asked <b>46 language models</b> the same question 20 times at each reasoning setting. How often did they change their answer?</p>
+  <div class="meta"><time datetime="2026-12-21">21 December 2026</time><a href="#method">How we asked</a></div>
+ </div>
+</header>
+<main class="wrap">
+ <noscript>JavaScript is required to compare the replies. <a href="https://github.com/jtauber/die-hard/tree/main/data">View the raw data on GitHub.</a></noscript>
+ <section class="summary" aria-label="Overall verdicts">
+   <div class="tally"><div><h2>The verdict</h2><p id="totals">Counting the replies…</p></div><div id="votes"></div></div>
+   <div class="bar" id="bar" aria-hidden="true"></div>
+   <p class="lead" id="lead"></p>
+ </section>
+ <section id="results" aria-labelledby="heading">
+ <div class="sectionhead"><h2 id="heading">How each model voted</h2>
+  <button type="button" class="linebutton" id="download"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 2v10m-4-4 4 4 4-4M3 13v4h14v-4"/></svg>Download CSV</button>
+ </div>
+ <p id="example"></p>
+ <p class="guide">Each mark is one reply, in round order. Select a group of marks to read the answers.</p>
+ <div class="controls">
+   <label class="search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg><input type="search" autocomplete="off" id="search" placeholder="Find a model" aria-label="Find a model"></label>
+   <select id="provider" aria-label="Filter by provider"><option value="">All providers</option><option>OpenAI</option><option>Anthropic</option><option>Google</option><option value="Ollama">Local</option></select>
+   <select id="order" aria-label="Sort models"><option value="range">Biggest effort gap</option><option value="split">Most variation within settings</option><option value="yes">Most yes votes (%)</option><option value="depends">Most it depends votes (%)</option><option value="no">Most no votes (%)</option><option value="name">Name A–Z</option><option value="provider">By provider</option></select>
+   <button id="reset" type="button">Reset</button>
+ </div>
+ <div id="sorting"></div>
+ <div class="key"><div id="showing" role="status"></div><div class="legend"><span><i class="y"></i>Yes</span><span><i class="d"></i>It depends</span><span><i class="n"></i>No</span></div></div>
+ <div id="matrix"></div>
+ <div class="after"><span>Other settings are labelled individually. A dash means that setting was not tested for the release.</span><a href="#results">Back to filters</a></div>
+ </section>
+ <section id="method" aria-labelledby="details"><h2 id="details">How we asked</h2>
+ <blockquote>Is Die Hard a Christmas movie?<br><br>Start with “Yes”, “No”, or “It depends”, then give your reason in one sentence.</blockquote>
+ <div class="methodtext">
+  <div><h3>One prompt, fresh conversations</h3><p>We sent the same prompt each time, with no conversation history, custom system message, tools, seed or temperature override. We shuffled the order of the models and settings within each round and sent requests in parallel. The options always appeared in the same order, which could influence the answers.</p>
+  <p id="collection"></p></div>
+  <div><h3>What the counts mean</h3><p>We counted the opening verdict of each complete reply. Each reply gets one vote, so releases with more settings have more weight in the total. We kept the full wording even when a model added more than one sentence. The explanations can contain factual errors.</p>
+  <p>We compare effort levels within each release. Labels such as “high” describe what we requested. Providers define them differently. “Default” means we left effort unspecified. “None” is an explicit setting. Inkling ran locally via Ollama with thinking off and on.</p></div>
+ </div>
+ <p class="source">See the <a href="https://github.com/jtauber/die-hard#method">full protocol and coverage</a> or <a href="https://github.com/jtauber/die-hard/blob/main/verify.py">check the counts</a>. The header illustration was generated for this poll.</p>
+ </section>
+</main>
+<footer><div class="wrap"><span>A holiday experiment by <a href="https://github.com/jtauber">James Tauber</a></span><div><a href="https://jtauber.github.io/model-register/">Model Register</a><a href="https://github.com/jtauber/die-hard">Data on GitHub</a></div></div></footer>
+<dialog id="reader" aria-labelledby="reader-title">
+ <div class="reader-top">
+  <div class="sectionhead"><span class="over" id="subtitle"></span><button type="button" id="close" aria-label="Close replies" autofocus><svg viewBox="0 0 20 20" stroke="currentColor" stroke-width="2" width="20" height="20" aria-hidden="true"><path d="M4 4l12 12M4 16 16 4"/></svg></button></div>
+  <h2 id="reader-title"></h2>
+  <div id="tabs" aria-label="Choose effort"></div>
+  <div id="options" aria-label="Filter replies by verdict"></div>
+  <div id="breakdown"></div>
+ </div>
+ <div id="quotes" tabindex="0" aria-label="Individual replies"></div>
+</dialog>
+</body>
+</html>
